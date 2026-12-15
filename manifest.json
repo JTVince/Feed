@@ -1,0 +1,15 @@
+{
+  "name": "Unified X Feed",
+  "short_name": "X Feed",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "https://abs.twimg.com/favicons/twitter.3.ico",
+      "sizes": "64x64",
+      "type": "image/x-icon"
+    }
+  ]
+}
