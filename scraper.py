@@ -9,13 +9,13 @@ import requests
 BOOKMARK_FILE = "Recent Posts.html"
 OUTPUT_FILE = "feed.json"
 POSTS_PER_ACCOUNT = 3
+MAX_AGE_DAYS = 7
 
-# Expanded list of public Nitter mirrors with RSS
+# Public Nitter mirrors with working RSS feeds
 RSS_MIRRORS = [
-    "https://nitter.net",
-    "https://nitter.poast.org",
-    "https://nitter.privacyredirect.com",
-    "https://xcancel.com",
+    "https://nitter.kareem.one",
+    "https://nitter.meowing.monster",
+    "https://shitter.thepixora.com",
     "https://nitter.space",
     "https://lightbrd.com",
 ]
@@ -47,7 +47,7 @@ def parse_bookmarks(filepath):
     return accounts
 
 
-def fetch_via_rss(account, headers):
+def fetch_via_rss(account, headers, cutoff_ts):
     for mirror in RSS_MIRRORS:
         rss_url = f"{mirror}/{account['handle']}/rss"
         try:
@@ -57,7 +57,7 @@ def fetch_via_rss(account, headers):
             ):
                 feed = feedparser.parse(resp.text)
                 posts = []
-                for entry in feed.entries[:POSTS_PER_ACCOUNT]:
+                for entry in feed.entries:
                     clean_text = BeautifulSoup(
                         entry.get("summary", ""), "html.parser"
                     ).get_text(" ", strip=True)
@@ -69,6 +69,10 @@ def fetch_via_rss(account, headers):
                         published_ts = int(
                             time.mktime(entry.published_parsed)
                         )
+
+                    if not published_ts or published_ts < cutoff_ts:
+                        continue
+
                     post_link = re.sub(
                         r"https?://[^/]+", "https://x.com", entry.link
                     )
@@ -81,15 +85,17 @@ def fetch_via_rss(account, headers):
                         "published": entry.get("published", ""),
                         "timestamp": published_ts,
                     })
+
                 if posts:
-                    return posts
+                    posts.sort(key=lambda x: x["timestamp"], reverse=True)
+                    return posts[:POSTS_PER_ACCOUNT]
         except requests.RequestException:
             continue
     return []
 
 
-def fetch_via_syndication(account, headers):
-    """Fallback using X's public embed timeline endpoint."""
+def fetch_via_syndication(account, headers, cutoff_ts):
+    """Fallback using X's public embed timeline endpoint, sorted newest-first."""
     url = f"https://syndication.twitter.com/srv/timeline-profile/screen-name/{account['handle']}"
     try:
         resp = requests.get(url, headers=headers, timeout=10)
@@ -121,8 +127,10 @@ def fetch_via_syndication(account, headers):
                 ts = int(dt.timestamp())
                 pub_str = dt.strftime("%Y-%m-%d %H:%M UTC")
             except ValueError:
-                ts = 0
-                pub_str = created_at
+                continue
+
+            if ts < cutoff_ts:
+                continue
 
             posts.append({
                 "author": account["name"],
@@ -133,9 +141,9 @@ def fetch_via_syndication(account, headers):
                 "published": pub_str,
                 "timestamp": ts,
             })
-            if len(posts) >= POSTS_PER_ACCOUNT:
-                break
-        return posts
+
+        posts.sort(key=lambda x: x["timestamp"], reverse=True)
+        return posts[:POSTS_PER_ACCOUNT]
     except Exception:
         return []
 
@@ -149,14 +157,15 @@ def main():
             " (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
         )
     }
+    cutoff_ts = int(time.time()) - (MAX_AGE_DAYS * 86400)
 
     all_posts = []
     for idx, acc in enumerate(accounts, 1):
         print(f"[{idx}/{len(accounts)}] Fetching @{acc['handle']}...")
-        posts = fetch_via_rss(acc, headers)
+        posts = fetch_via_rss(acc, headers, cutoff_ts)
         if not posts:
-            posts = fetch_via_syndication(acc, headers)
-        print(f"   -> Got {len(posts)} posts")
+            posts = fetch_via_syndication(acc, headers, cutoff_ts)
+        print(f"   -> Got {len(posts)} recent posts")
         all_posts.extend(posts)
         time.sleep(0.75)
 
@@ -164,17 +173,4 @@ def main():
 
     payload = {
         "updated_at": datetime.now(timezone.utc).strftime(
-            "%Y-%m-%d %H:%M UTC"
-        ),
-        "total_posts": len(all_posts),
-        "posts": all_posts,
-    }
-
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, ensure_ascii=False)
-
-    print(f"Saved {len(all_posts)} posts to {OUTPUT_FILE}.")
-
-
-if __name__ == "__main__":
-    main()
+            "%Y-%m-%d %H:%
