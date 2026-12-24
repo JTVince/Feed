@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-24 22:28 UTC",
-  "total_posts": 4,
+  "updated_at": "2026-12-24 23:28 UTC",
+  "total_posts": 6,
   "posts": [
+    {
+      "author": "Cernovich (@Cernovich)",
+      "handle": "@Cernovich",
+      "category": "Politics",
+      "text": "For some this will be the first Christmas with an empty chair. Others will be in hospitals after unexpected incidents. Life can change (we try not to use words like shatter even if that’s how it feels) in a flip. 🙏 I hope all find comfort and joy today. 🎄⛪️🎅",
+      "url": "https://x.com/Cernovich/status/2136237634980892977",
+      "published": "2026-12-24 23:08 UTC",
+      "timestamp": 1798153716
+    },
     {
       "author": "Jack Posobiec (@JackPosobiec)",
       "handle": "@JackPosobiec",
@@ -21,22 +30,31 @@
       "timestamp": 1798067803
     },
     {
-      "author": "Peter Boghossian (@peterboghossian)",
-      "handle": "@peterboghossian",
+      "author": "Benny Johnson (@bennyjohnson)",
+      "handle": "@bennyjohnson",
       "category": "Politics",
-      "text": "We invited 20 professors who disagree with us to a public conversation. All no-shows. All cowards.\n\nNormally, introductions are a waste of time. Not this one. The intellectual imposters are named. \n\nWith @_CryMiaRiver @FrancesWiddows1 https://t.co/KK64peIr4d",
-      "url": "https://x.com/peterboghossian/status/2135839803648483605",
-      "published": "2026-12-23 20:47 UTC",
-      "timestamp": 1798058865
+      "text": "We Just Delivered Free Nativity Sets Across Tampa Bay\n\nIt was incredible to meet so many of you who want to share Christ this Christmas.\n\nThere was just one problem with this operation…we ran out of Nativity sets. Fast. Thousands of families signed up in just 24 hours in our https://t.co/xBRdcINp7Q",
+      "url": "https://x.com/bennyjohnson/status/2135849396554146227",
+      "published": "2026-12-23 21:25 UTC",
+      "timestamp": 1798061152
     },
     {
-      "author": "Cernovich (@Cernovich)",
-      "handle": "@Cernovich",
+      "author": "Sean Davis (@seanmdav)",
+      "handle": "@seanmdav",
       "category": "Politics",
-      "text": "Not an easy read but a necessary one. He Leadeth Me: https://t.co/0qzPUrwQxe",
-      "url": "https://x.com/Cernovich/status/2135472165940232531",
-      "published": "2026-12-22 20:26 UTC",
-      "timestamp": 1797971214
+      "text": "The latest episode of the SEAN DAVIS NEWS EXPLOSION is now LIVE!\n\nYou will want to tune in not just for the music recommendations and Christmas history, but also to see the greatest hoodie ever made. https://t.co/tYbGmGf7sF",
+      "url": "https://x.com/seanmdav/status/2135768120090608083",
+      "published": "2026-12-23 16:02 UTC",
+      "timestamp": 1798041775
+    },
+    {
+      "author": "Matt Walsh (@MattWalshBlog)",
+      "handle": "@MattWalshBlog",
+      "category": "Politics",
+      "text": "We are wrapping up a great year for The Matt Walsh Show. Our YouTube views per episode were up more than 30 percent from the previous year. And those are just “engaged views,” so our actual net totals are even higher. Podcast downloads are up more than 60 percent. We doubled our",
+      "url": "https://x.com/MattWalshBlog/status/2135097781551542527",
+      "published": "2026-12-21 19:39 UTC",
+      "timestamp": 1797881953
     }
   ]
 }
