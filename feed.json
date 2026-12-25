@@ -1,5 +1,33 @@
 {
-  "updated_at": "2026-12-25 10:33 UTC",
-  "total_posts": 0,
-  "posts": []
+  "updated_at": "2026-12-25 11:29 UTC",
+  "total_posts": 3,
+  "posts": [
+    {
+      "author": "Jack Posobiec (@JackPosobiec)",
+      "handle": "@JackPosobiec",
+      "category": "Politics",
+      "text": "Merry Christmas to all! https://t.co/D0udnsj4Lz",
+      "url": "https://x.com/JackPosobiec/status/2136306115034157158",
+      "published": "2026-12-25 03:40 UTC",
+      "timestamp": 1798170043
+    },
+    {
+      "author": "Cernovich (@Cernovich)",
+      "handle": "@Cernovich",
+      "category": "Politics",
+      "text": "For some this will be the first Christmas with an empty chair. Others will be in hospitals after unexpected incidents. Life can change (we try not to use words like shatter even if that’s how it feels) in a flip. 🙏 I hope all find comfort and joy today. 🎄⛪️🎅",
+      "url": "https://x.com/Cernovich/status/2136237634980892977",
+      "published": "2026-12-24 23:08 UTC",
+      "timestamp": 1798153716
+    },
+    {
+      "author": "Libs of TikTok (@libsoftiktok)",
+      "handle": "@libsoftiktok",
+      "category": "Politics",
+      "text": "🚨HOLY SH*T. Virginia teacher appears to be secretly helping transing kids\n\nA YouTube account appearing to belong to @FCPS1News teacher Kathleen Fowler, talks about how she's SECRETLY covering up kids’ trans identities from parents.\n\nWe reached out to the school for comment, but https://t.co/c5YdKuEidm",
+      "url": "https://x.com/libsoftiktok/status/2135877292656120251",
+      "published": "2026-12-23 23:16 UTC",
+      "timestamp": 1798067803
+    }
+  ]
 }
