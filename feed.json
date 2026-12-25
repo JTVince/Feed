@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-25 11:29 UTC",
-  "total_posts": 3,
+  "updated_at": "2026-12-25 12:29 UTC",
+  "total_posts": 5,
   "posts": [
+    {
+      "author": "Catturd ™ (@catturd2)",
+      "handle": "@catturd2",
+      "category": "Politics",
+      "text": "MERRY CHRISTMAS 2026 !!!\n\nI hope you all have a wonderful day. https://t.co/rfFnwwsJx2",
+      "url": "https://x.com/catturd2/status/2136404720528830934",
+      "published": "2026-12-25 10:12 UTC",
+      "timestamp": 1798193552
+    },
     {
       "author": "Jack Posobiec (@JackPosobiec)",
       "handle": "@JackPosobiec",
@@ -28,6 +37,15 @@
       "url": "https://x.com/libsoftiktok/status/2135877292656120251",
       "published": "2026-12-23 23:16 UTC",
       "timestamp": 1798067803
+    },
+    {
+      "author": "Peter Boghossian (@peterboghossian)",
+      "handle": "@peterboghossian",
+      "category": "Politics",
+      "text": "We invited 20 professors who disagree with us to a public conversation. All no-shows. All cowards.\n\nNormally, introductions are a waste of time. Not this one. The intellectual imposters are named. \n\nWith @_CryMiaRiver @FrancesWiddows1 https://t.co/KK64peIr4d",
+      "url": "https://x.com/peterboghossian/status/2135839803648483605",
+      "published": "2026-12-23 20:47 UTC",
+      "timestamp": 1798058865
     }
   ]
 }
